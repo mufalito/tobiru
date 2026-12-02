@@ -1,0 +1,7 @@
+{$GATEWAY_DOMAIN:localhost} {
+	encode gzip
+	reverse_proxy gateway:8080 {
+		# Keep Server-Sent Events (SSE) checkout updates streaming immediately
+		flush_interval -1
+	}
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout — Tobiru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+  <script src="https://unpkg.com/@solana/web3.js@1.95.3/lib/index.iife.min.js" defer></script>
+</head>
+<body class="checkout-body">
+  <div class="checkout-wrap">
+    <div class="between mb-2">
+      <div class="brand">
+        <span id="brand-logo" class="brand-mark">T</span>
+        <span id="brand-title">Tobiru</span>
+      </div>
+      <span id="network-badge" class="badge badge-pending">devnet</span>
+    </div>
+
+    <div id="checkout-root" class="card">
+      <p class="muted">Loading checkout...</p>
+    </div>
+
+    <p id="checkout-footer" class="small muted mt-2" style="text-align:center;">
+      Powered by Tobiru &middot; Instant On-Chain Settlement
+    </p>
+  </div>
+
+  <script type="module" src="/checkout/checkout.js"></script>
+</body>
+</html>

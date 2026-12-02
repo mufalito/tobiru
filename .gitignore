@@ -1,0 +1,19 @@
+# Secrets & local runtime data (NEVER commit)
+.env
+data/
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+.gateway_master.key
+.devnet_treasury.privkey
+.devnet_treasury.pubkey
+
+# Compiled binaries
+bin/
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
+*.swp

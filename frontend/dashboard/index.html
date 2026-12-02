@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard — Tobiru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared/styles.css" />
+</head>
+<body>
+  <div id="auth-gate" class="checkout-wrap hidden" style="padding-top:84px;">
+    <div class="row mb-2" style="justify-content:center;">
+      <div class="brand">
+        <span class="brand-mark">T</span>
+        <span>Tobiru</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 6px;">Connect to Tobiru</h2>
+      <p class="muted small" style="margin-top:0;">Enter your merchant API key to access invoices, payment links, tokens, and webhooks.</p>
+      <form id="auth-form">
+        <label class="field">
+          <span>API Key</span>
+          <input id="auth-key-input" class="input mono" type="password" placeholder="sk_test_..." required />
+        </label>
+        <div id="auth-err" class="alert alert-error hidden"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="dash-app" class="app-shell hidden">
+    <aside class="sidebar">
+      <div>
+        <div class="between">
+          <div class="brand">
+            <span class="brand-mark">T</span>
+            <span>Tobiru</span>
+          </div>
+          <span id="dash-net" class="badge badge-pending">devnet</span>
+        </div>
+
+        <nav class="side-nav" id="nav-tabs">
+          <button class="tab active" data-view="overview">Overview</button>
+          <button class="tab" data-view="invoices">Invoices</button>
+          <button class="tab" data-view="links">Payment Links</button>
+          <button class="tab" data-view="sweeps">Sweeper</button>
+          <button class="tab" data-view="tokens">Tokens (SPL)</button>
+          <button class="tab" data-view="webhooks">Webhooks</button>
+          <button class="tab" data-view="keys">API Keys</button>
+          <button class="tab" data-view="settings">Settings</button>
+        </nav>
+      </div>
+
+      <div class="side-footer">
+        <a href="/docs" target="_blank" class="btn btn-sm" style="width:100%;">Interactive API Docs &rarr;</a>
+        <div class="small muted">
+          <div style="font-weight:600;color:var(--text-secondary);">Treasury Wallet</div>
+          <div id="dash-treasury" class="mono small" style="margin-top:2px;"></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="small muted">Tobiru &middot; Self-hosted Solana Payment Gateway</div>
+        <div class="row">
+          <a href="/docs" target="_blank" class="btn btn-sm">API Docs</a>
+          <button id="btn-set-key" class="btn btn-sm">Switch API Key</button>
+        </div>
+      </header>
+      <main class="workspace">
+        <div id="view-root"></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div id="modal-content" class="modal"></div>
+  </div>
+
+  <script type="module" src="/dashboard/dashboard.js"></script>
+</body>
+</html>

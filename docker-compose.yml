@@ -1,0 +1,38 @@
+services:
+  gateway:
+    build: .
+    container_name: tobiru
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - LISTEN_ADDR=:8080
+      - DATABASE_PATH=/app/data/gateway.db
+      - FRONTEND_DIR=/app/frontend
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+
+  # Optional automatic HTTPS reverse proxy.
+  # Start with: GATEWAY_DOMAIN=pay.yourdomain.com docker compose --profile https up -d
+  caddy:
+    image: caddy:2-alpine
+    container_name: tobiru-caddy
+    profiles: ["https"]
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - GATEWAY_DOMAIN=${GATEWAY_DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - gateway
+
+volumes:
+  caddy_data:
+  caddy_config:
