@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Storefront Demo — Tobiru Embeddable Widget</title>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; background: #f5f7fb; color: #0f172a; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px; max-width: 420px; width: 92%; box-shadow: 0 8px 24px rgba(15,23,42,0.06); }
+    button { width: 100%; padding: 12px 16px; border-radius: 10px; border: 0; background: #2563eb; color: #fff; font-weight: 600; font-size: 1rem; cursor: pointer; margin-top: 12px; }
+    button:hover { background: #1d4ed8; }
+    input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; margin-top: 6px; }
+    .status { margin-top: 14px; font-size: 0.9rem; color: #059669; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 style="margin:0 0 8px;">Tobiru Embeddable Checkout</h2>
+    <p style="color:#475569;font-size:0.92rem;margin-top:0;">
+      Enter any Payment Link slug from your Tobiru Dashboard to open the modal checkout overlay:
+    </p>
+    <label style="font-size:0.85rem;font-weight:600;">Payment Link Slug</label>
+    <input id="slug" placeholder="e.g. pro-plan-a1b2c3" />
+
+    <button id="pay-btn">Pay with Solana</button>
+    <div id="status" class="status"></div>
+  </div>
+
+  <!-- Drop-in Tobiru checkout modal script -->
+  <script src="http://localhost:8080/widget.js"></script>
+  <script>
+    document.getElementById("pay-btn").addEventListener("click", () => {
+      const slug = document.getElementById("slug").value.trim();
+      if (!slug) return alert("Enter a Payment Link slug first!");
+      window.SolanaPayGateway.open({
+        linkSlug: slug,
+        onPaid: (invoice) => {
+          document.getElementById("status").textContent =
+            `Payment confirmed! Invoice ${invoice.id} is ${invoice.status}.`;
+        },
+      });
+    });
+  </script>
+</body>
+</html>

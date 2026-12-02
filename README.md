@@ -49,6 +49,15 @@ Every webhook request includes:
 
 Compute `HMAC-SHA256(webhook_secret, "<timestamp>.<raw_request_body>")` and compare in constant time against `v1`.
 
+## Integration Examples
+
+See the [`examples/`](./examples/) directory for zero-dependency runnable examples:
+- [`examples/curl/quickstart.sh`](./examples/curl/quickstart.sh) — Quotes, invoices, payment links, tokens, CSV export.
+- [`examples/node/webhook-and-checkout.mjs`](./examples/node/webhook-and-checkout.mjs) — Node.js 18+ invoice creation, HMAC-SHA256 webhook receiver, and return-URL recovery.
+- [`examples/python/webhook_and_checkout.py`](./examples/python/webhook_and_checkout.py) — Python 3 stdlib invoice creation and HMAC-SHA256 webhook verification.
+- [`examples/go/main.go`](./examples/go/main.go) — Go stdlib invoice creation and webhook signature verification.
+- [`examples/html-widget/index.html`](./examples/html-widget/index.html) — Drop-in `<script src=".../widget.js">` modal checkout storefront demo.
+
 ## Docker Deployment (with Optional Auto-HTTPS)
 
 ```bash
