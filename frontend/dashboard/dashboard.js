@@ -226,6 +226,7 @@ function openCreateInvoiceModal() {
         </select>
       </label>
       <label class="field"><span>Memo / Order Reference (optional)</span><input id="inv-memo" class="input" placeholder="order_123" /></label>
+      <label class="field"><span>Redirect URL after payment (optional)</span><input id="inv-redir" class="input" type="url" placeholder="https://yourstore.com/thank-you" /></label>
       <div id="inv-err" class="alert alert-error hidden"></div>
       <div class="row" style="justify-content:flex-end;">
         <button type="button" class="btn" id="inv-cancel">Cancel</button>
@@ -244,6 +245,7 @@ function openCreateInvoiceModal() {
       token: document.getElementById("inv-tok").value,
       payment_mode: document.getElementById("inv-mode").value,
       memo: document.getElementById("inv-memo").value.trim(),
+      redirect_url: document.getElementById("inv-redir").value.trim(),
     };
     if (pm === "usd") payload.fiat_amount_usd = parseFloat(val);
     else payload.amount = val;
@@ -324,6 +326,7 @@ function openCreateLinkModal() {
         </select>
       </label>
       <label class="field" id="plc-usd-wrap"><span>Price (USD)</span><input id="plc-usd" class="input" type="number" step="any" min="0.01" placeholder="29.00" /></label>
+      <label class="field"><span>Redirect URL after payment (optional)</span><input id="plc-redir" class="input" type="url" placeholder="https://yourstore.com/thank-you" /></label>
       <div id="plc-err" class="alert alert-error hidden"></div>
       <div class="row" style="justify-content:flex-end;">
         <button type="button" class="btn" id="plc-cancel">Cancel</button>
@@ -345,6 +348,7 @@ function openCreateLinkModal() {
       description: document.getElementById("plc-desc").value.trim(),
       amount_mode: mode,
       payment_mode: "hybrid",
+      redirect_url: document.getElementById("plc-redir").value.trim(),
     };
     if (mode === "fixed_usd") body.fiat_amount_usd = parseFloat(document.getElementById("plc-usd").value);
     try {
